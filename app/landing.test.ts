@@ -16,6 +16,12 @@ describe('landing statica (sito vetrina)', () => {
     expect(html).not.toContain('/termini')
   })
 
+  it('non offre supporto legale né assistenza tecnica tra i servizi', () => {
+    expect(html).not.toContain('Supporto Legale')
+    expect(html).not.toContain('Assistenza Tecnica')
+    expect(html.match(/class="service-card"/g)).toHaveLength(6)
+  })
+
   it('linka informativa privacy e cookie policy', () => {
     expect(html).toContain('href="/privacy"')
     expect(html).toContain('href="/cookie-policy"')
